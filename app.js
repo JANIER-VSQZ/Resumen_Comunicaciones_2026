@@ -9,6 +9,12 @@ const imgs = {
     ecogeneracion: 'ecogeneracion.jpeg',
     inclusion: 'accesibilidad.jpeg',
     migratoria: 'migratoria.jpeg',
+    protocolo1: 'protocolo.jpeg',
+    protocolo2: 'protocolo2.jpeg',
+    plantillas1: 'plantillas1.jpeg',
+    plantillas2: 'plantillas2.jpeg',
+    repositorio: 'repositorio1.png',
+    repositorio2: 'repositorio2.png',
 };
 
 const coverage = [
@@ -40,8 +46,10 @@ const sections = [
 const $ = id => document.getElementById(id);
 let current = 0;
 
+const paperImage = (file, position) => `<img class="paper ${position}" src="${A + file}" alt="">`;
+
 const paper = (x, c) => x.endsWith('.webp')
-    ? `<img class="paper ${c}" src="${A + x}" alt="">`
+    ? paperImage(x, c)
     : `<span class="paper ${c}">${x}</span>`;
 
 $('folders').innerHTML = sections.map((s, i) => `
@@ -95,15 +103,15 @@ const metric = (v, n, c = '') => `
     </article>
 `;
 
-const advance = (n, d, a, b) => `
+const advance = (name, description, firstImage, secondImage) => `
     <article class="advance">
         <div class="folder mini" aria-hidden="true">
             <span class="rear"></span>
-            ${paper(a, 'one')}
-            ${paper(b, 'two')}
-            <span class="front"><strong>${n}</strong></span>
+            ${firstImage ? paperImage(firstImage, 'one') : ''}
+            ${secondImage ? paperImage(secondImage, 'two') : ''}
+            <span class="front"><strong>${name}</strong></span>
         </div>
-        <p>${d}</p>
+        <p>${description}</p>
     </article>
 `;
 
@@ -174,7 +182,7 @@ const pages = [
     `,
 
     // A quiénes llegamos
-    () => heading(2, 'Nuestra comunicación llega más lejos.', 'Facebook · 1 de enero al 11 de diciembre de 2026') + `
+    () => heading(2, 'Nuestra comunicación llega más lejos.', '') + `
         <div class="grid">
             ${metric('699,7 mil', 'Visualizaciones', '+34%')}
             ${metric('138,6 mil', 'Espectadores')}
@@ -214,33 +222,33 @@ const pages = [
 
     // Nuestros avances
     () => heading(3, 'Más allá de las publicaciones.', 'Construimos las bases de una comunicación más organizada y coherente.') + `
-        <div class="grid">
+        <div class="grid advance-grid">
             ${advance(
                 'Plantillas institucionales',
                 'Diseño de recursos para fortalecer la identidad visual y estandarizar materiales.',
-                '▤',
-                '▧'
+                'plantillas1.jpeg',
+                'plantillas2.jpeg'
             )}
             ${advance(
                 'Manual interno de comunicaciones',
                 'Desarrollo de lineamientos para orientar los procesos de comunicación.',
-                '▥',
-                '☰'
+                'protocolo.jpeg',
+                'protocolo2.jpeg'
             )}
             ${advance(
                 'Repositorios de proyectos',
                 'Organización de materiales, recursos y evidencias.',
-                '▱',
-                '▤'
+                imgs.repositorio,
+                imgs.repositorio2,
             )}
             ${advance(
                 'Nueva página web',
                 'Diseño de la propuesta institucional para su implementación en 2027.',
-                '▣',
-                '2027'
+                'pagina1.png',
+                'pagina2027.png'
             )}
         </div>
-        <p class="note">Avances de desarrollo y organización; imágenes de estos recursos pendientes.</p>
+        <p class="note">Algunas imágenes de los avances están pendientes.</p>
     `,
 
     // Lo que viene
@@ -273,7 +281,19 @@ const pages = [
     `
 ];
 
+const cardEntranceObserver = typeof IntersectionObserver === 'function'
+    ? new IntersectionObserver((entries, observer) => {
+        for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+
+            target.classList.replace('card-entrance-pending', 'card-entrance');
+            observer.unobserve(target);
+        }
+    }, { rootMargin: '0px 0px -24px' })
+    : null;
+
 function show(i) {
+    cardEntranceObserver?.disconnect();
     current = i;
     $('home').hidden = true;
     $('detail').hidden = false;
@@ -284,9 +304,17 @@ function show(i) {
 
     if (i === 1) animateMetrics();
     window.scrollTo(0, 0);
+
+    if (i === 0 && cardEntranceObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        $('content').querySelectorAll('.campaign-grid > .art, .strip > img').forEach(card => {
+            card.classList.add('card-entrance-pending');
+            cardEntranceObserver.observe(card);
+        });
+    }
 }
 
 function home() {
+    cardEntranceObserver?.disconnect();
     $('home').hidden = false;
     $('detail').hidden = true;
     window.scrollTo(0, 0);
