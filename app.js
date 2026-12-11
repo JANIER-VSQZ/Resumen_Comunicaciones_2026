@@ -66,7 +66,7 @@ $('folders').innerHTML = sections.map((s, i) => `
 `).join('');
 
 const art = (name, file, desc, stats = []) => `
-    <article class="art" tabindex="0">
+    <article class="art" tabindex="0" data-entrance="card">
         <div class="card art-front">
             <img data-zoom src="${A + file}" alt="${name}">
             <h3>${name}</h3>
@@ -95,13 +95,26 @@ const heading = (n, t, d) => `
     <p class="lead">${d}</p>
 `;
 
-const metric = (v, n, c = '') => `
+const metric = (value, label) => `
     <article class="card">
-        <strong class="metric">${v}</strong>
-        <h3>${n}</h3>
-        <span class="change">${c}</span>
+        <strong class="metric">${value}</strong>
+        <h4>${label}</h4>
     </article>
 `;
+
+const audienceBar = (label, percent, max = 100, prefix = '') => `
+    <li class="audience-bar" data-entrance="bar">
+        <div class="audience-bar-label">
+            <span>${label}</span>
+            <strong class="metric">${prefix}${percent.toLocaleString('es-ES')}%</strong>
+        </div>
+        <div class="audience-bar-track" aria-hidden="true">
+            <span style="width: ${(percent / max * 100).toFixed(2)}%"></span>
+        </div>
+    </li>
+`;
+
+const audienceGrowthMax = 125;
 
 const advance = (name, description, firstImage, secondImage) => `
     <article class="advance">
@@ -176,48 +189,75 @@ const pages = [
         </p>
         <div class="strip">
             ${coverage.map((f, i) => `
-                <img data-zoom src="${A + f}" alt="Cobertura institucional ${i + 1}">
+                <img data-zoom data-entrance="card" src="${A + f}" alt="Cobertura institucional ${i + 1}">
             `).join('')}
         </div>
     `,
 
     // A quiénes llegamos
-    () => heading(2, 'Nuestra comunicación llega más lejos.', '') + `
-        <div class="grid">
-            ${metric('699,7 mil', 'Visualizaciones', '+34%')}
-            ${metric('138,6 mil', 'Espectadores')}
-            ${metric('10 mil', 'Interacciones', '+13,8%')}
-            ${metric('1,4 mil', 'Seguidores del período', '+118,3%')}
-            ${metric('28,8 mil', 'Visitas', '+4,2%')}
-            ${metric('138', 'Clics en enlaces', '+102,9%')}
-        </div>
+    () => `
+        <div class="audience-page">
+            <section class="audience-panel audience-summary" aria-labelledby="audience-title">
+                <p class="eyebrow">CARPETA 02 / COMUNICACIÓN</p>
+                <h2 id="audience-title">Nuestra comunicación llega más lejos.</h2>
 
-        <h3>¿Quiénes nos siguen?</h3>
-        <div class="grid">
-            ${metric('12.576', 'Seguidores totales')}
-            ${metric('82%', 'En Honduras')}
-            ${metric('25–44', 'Edades predominantes')}
-        </div>
+                <div class="audience-overview">
+                    <div class="audience-highlight">
+                        <p class="audience-period">Resultados 2026</p>
+                        <div class="audience-figure">
+                            <strong class="metric">699,7</strong>
+                            <span class="audience-unit">mil</span>
+                        </div>
+                        <h3>Visualizaciones</h3>
+                        <p class="audience-growth">
+                            <span aria-hidden="true">↑</span> <strong class="change">34%</strong> de crecimiento
+                        </p>
+                    </div>
+                    <section class="audience-growth-chart" aria-labelledby="audience-growth-title">
+                        <h3 id="audience-growth-title">Así crecieron nuestros indicadores</h3>
+                        <ul class="audience-bars" role="list">
+                            ${audienceBar('Seguidores', 118.3, audienceGrowthMax, '+')}
+                            ${audienceBar('Clics en enlaces', 102.9, audienceGrowthMax, '+')}
+                            ${audienceBar('Interacciones', 13.8, audienceGrowthMax, '+')}
+                            ${audienceBar('Visitas', 4.2, audienceGrowthMax, '+')}
+                        </ul>
+                    </section>
+                </div>
 
-        <div class="card">
-            <h3>Distribución por género</h3>
-            Mujeres · 64,8%
-            <div class="bar"><i style="width:64.8%"></i></div>
-            Hombres · 35,2%
-            <div class="bar"><i style="width:35.2%"></i></div>
-            <p>Principales ciudades: Tegucigalpa 17,1% · Santa Rosa de Copán 10,2% · San Pedro Sula 6,1%.</p>
-        </div>
+                <p class="audience-caption">Las visualizaciones no equivalen a personas únicas.</p>
+            </section>
 
-        <h3>Comparativa · 11 nov – 10 dic</h3>
-        <div class="grid">
-            ${metric('64', 'Contenidos publicados')}
-            ${metric('3,1×', 'Seguidores frente a páginas similares')}
-            ${metric('2.068', 'Interacciones')}
+            <section class="audience-section" aria-labelledby="audience-profile-title">
+                <h3 id="audience-profile-title">¿Quiénes nos siguen?</h3>
+                <div class="audience-metrics">
+                    ${metric('12.576', 'Seguidores totales')}
+                    ${metric('82%', 'En Honduras')}
+                    ${metric('25–44', 'Edades predominantes')}
+                </div>
+                <section class="audience-panel audience-demographics" aria-labelledby="audience-gender-title">
+                    <h4 id="audience-gender-title">Distribución por género</h4>
+                    <ul class="audience-bars" role="list">
+                        ${audienceBar('Mujeres', 64.8)}
+                        ${audienceBar('Hombres', 35.2)}
+                    </ul>
+                    <p class="audience-caption">Principales ciudades · Tegucigalpa 17,1% · Santa Rosa de Copán 10,2% · San Pedro Sula 6,1%.</p>
+                </section>
+            </section>
+
+            <section class="audience-section" aria-labelledby="audience-comparison-title">
+                <h3 id="audience-comparison-title">Comparativa · 11 nov – 10 dic</h3>
+                <div class="audience-metrics">
+                    ${metric('64', 'Contenidos publicados')}
+                    ${metric('3,1×', 'Seguidores frente a páginas similares')}
+                    ${metric('2.068', 'Interacciones')}
+                </div>
+            </section>
+
+            <p class="note">
+                Fuente: capturas de Meta Business Suite compartidas. El perfil corresponde a seguidores.
+                Ranking de publicaciones pendiente.
+            </p>
         </div>
-        <p class="note">
-            Fuente: capturas de Meta Business Suite compartidas. Las visualizaciones no equivalen a personas únicas.
-            El perfil corresponde a seguidores. Ranking de publicaciones pendiente.
-        </p>
     `,
 
     // Nuestros avances
@@ -281,19 +321,19 @@ const pages = [
     `
 ];
 
-const cardEntranceObserver = typeof IntersectionObserver === 'function'
+const entranceObserver = typeof IntersectionObserver === 'function'
     ? new IntersectionObserver((entries, observer) => {
         for (const { target, isIntersecting } of entries) {
             if (!isIntersecting) continue;
 
-            target.classList.replace('card-entrance-pending', 'card-entrance');
+            target.classList.replace('entrance-pending', 'entrance-visible');
             observer.unobserve(target);
         }
     }, { rootMargin: '0px 0px -24px' })
     : null;
 
 function show(i) {
-    cardEntranceObserver?.disconnect();
+    entranceObserver?.disconnect();
     current = i;
     $('home').hidden = true;
     $('detail').hidden = false;
@@ -305,16 +345,16 @@ function show(i) {
     if (i === 1) animateMetrics();
     window.scrollTo(0, 0);
 
-    if (i === 0 && cardEntranceObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        $('content').querySelectorAll('.campaign-grid > .art, .strip > img').forEach(card => {
-            card.classList.add('card-entrance-pending');
-            cardEntranceObserver.observe(card);
+    if (entranceObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        $('content').querySelectorAll('[data-entrance]').forEach(element => {
+            element.classList.add('entrance-pending');
+            entranceObserver.observe(element);
         });
     }
 }
 
 function home() {
-    cardEntranceObserver?.disconnect();
+    entranceObserver?.disconnect();
     $('home').hidden = false;
     $('detail').hidden = true;
     window.scrollTo(0, 0);
