@@ -1,0 +1,377 @@
+const A = 'assets/';
+const imgs = {
+    tierraViva: 'tierraViva.jpeg',
+    guardian: 'infografia1.webp',
+    tierra: 'tierraVos.jpeg',
+    nahua: '1.webp',
+    mujer: 'image(20261211-173106).webp',
+    ambiente: 'image(20261211-173313).webp',
+    ecogeneracion: 'ecogeneracion.jpeg',
+    inclusion: 'accesibilidad.jpeg',
+    migratoria: 'migratoria.jpeg',
+};
+
+const coverage = [
+    'imagen1.jpeg',
+    'image(20261211-173159).webp',
+    'image(20261211-173218).png',
+    'imagen2.jpeg',
+    'imagen3.jpeg',
+    'imagen4.jpeg'
+];
+
+const links = [
+    'v/1N2FczA1cv',
+    'r/1AHPAMaf4p',
+    'v/18gZi4M86v',
+    'v/1CYAQoiRwu',
+    '1EPKMjerMx',
+    'p/1K1CgrycmV',
+    '1AU8Bojz6c'
+];
+
+const sections = [
+    ['Qué comunicamos', 'Campañas y cobertura', imgs.guardian, imgs.mujer],
+    ['A quiénes llegamos', 'Resultados y audiencia', '699 mil', '+34%'],
+    ['Nuestros avances', 'Fortalecimiento institucional', '▤', '▣'],
+    ['Lo que viene', 'Prioridades 2027', '2026', '2027']
+];
+
+const $ = id => document.getElementById(id);
+let current = 0;
+
+const paper = (x, c) => x.endsWith('.webp')
+    ? `<img class="paper ${c}" src="${A + x}" alt="">`
+    : `<span class="paper ${c}">${x}</span>`;
+
+$('folders').innerHTML = sections.map((s, i) => `
+    <button class="folder" data-section="${i}">
+        <span class="rear"></span>
+        ${paper(s[2], 'one')}
+        ${paper(s[3], 'two')}
+        <span class="front">
+            <small>CARPETA 0${i + 1}</small>
+            <strong>${s[0]}</strong>
+            <span>${s[1]}</span>
+        </span>
+    </button>
+`).join('');
+
+const art = (name, file, desc, stats = []) => `
+    <article class="art" tabindex="0">
+        <div class="card art-front">
+            <img data-zoom src="${A + file}" alt="${name}">
+            <h3>${name}</h3>
+        </div>
+        <div class="card art-back">
+            <p>${desc}</p>
+            ${stats.length ? `
+                <ul class="art-stats" aria-label="Estadísticas de la campaña">
+                    ${stats.map(stat => `<li>${stat}</li>`).join('')}
+                </ul>
+            ` : ''}
+        </div>
+    </article>
+`;
+
+const card = (name, desc) => `
+    <article class="card">
+        <h3>${name}</h3>
+        <p>${desc}</p>
+    </article>
+`;
+
+const heading = (n, t, d) => `
+    <p class="eyebrow">CARPETA 0${n}</p>
+    <h2>${t}</h2>
+    <p class="lead">${d}</p>
+`;
+
+const metric = (v, n, c = '') => `
+    <article class="card">
+        <strong class="metric">${v}</strong>
+        <h3>${n}</h3>
+        <span class="change">${c}</span>
+    </article>
+`;
+
+const advance = (n, d, a, b) => `
+    <article class="advance">
+        <div class="folder mini" aria-hidden="true">
+            <span class="rear"></span>
+            ${paper(a, 'one')}
+            ${paper(b, 'two')}
+            <span class="front"><strong>${n}</strong></span>
+        </div>
+        <p>${d}</p>
+    </article>
+`;
+
+const pages = [
+    // Qué comunicamos
+    () => heading(1, 'Comunicamos con propósito.', 'Campañas, iniciativas y cobertura de actividades.') + `
+        <div class="grid campaign-grid">
+            ${art(
+                'Nuestra Tierra Nuestra Voz',
+                imgs.tierra,
+                'Sensibilizar sobre el cuidado del ambiente y promover la participación comunitaria mediante acciones responsables que contribuyan a la protección de nuestros bienes naturales.',
+                ['10 videos', '10 infografías', '3 trifolios', '2 presentaciones']
+            )}
+            ${art(
+                'Somos Tierra Viva',
+                imgs.tierraViva,
+                'Promover prácticas sostenibles y fortalecer la capacidad de adaptación de las comunidades frente al cambio climático.',
+                ['4 videos', '1 cuña radial', '2 infografías']
+            )}
+            ${art(
+                'Guardianes del Ambiente',
+                imgs.guardian,
+                'Sensibilizar sobre la protección de los bienes naturales y la importancia de quienes defienden nuestros territorios.',
+                ['4 videos', '2 infografías', '1 cuña radial']
+            )}
+            ${art(
+                'Territorios Vivos',
+                imgs.nahua,
+                'Amplificar las voces de las comunidades y visibilizar su lucha por la municipalización, identidad y reconocimiento territorial.',
+                ['2 videos', '1 cuña radial', '6 infografías']
+            )}
+            ${art(
+                '25N y 16 días de activismo',
+                imgs.mujer,
+                'Sensibilizar sobre la violencia contra las mujeres y visibilizar sus exigencias de justicia, protección y una vida libre de violencia.',
+                ['16 infografías', '4 videos']
+            )}
+            ${art(
+                'Ecogeneración',
+                imgs.ecogeneracion,
+                'Promover la conciencia ambiental y la participación activa frente a los desafíos del cambio climático.',
+                ['2 videos', '4 infografias', '3 cuñas radiales']
+            )}
+            ${art(
+                'Accesibilidad universal y reforma de la Ley de Protección de los Hondureños Migrantes y sus Familias',
+                imgs.inclusion,
+                'Visibilizar la importancia de la inclusión, la accesibilidad y la protección de los derechos de la población migrante.',
+                ['10 videos', '10 infografias, 4 cuñas radiales']
+            )}
+            ${art(
+                'Crisis Migratoria',
+                imgs.migratoria,
+                'Sensibilizar sobre la realidad de las personas migrantes y la importancia de garantizar sus derechos y dignidad.',
+                ['7 videos', '15 infografias']
+            )}
+        </div>
+
+        <h3>Cobertura y visibilidad institucional</h3>
+        <p class="lead">
+            La comunicación acerca a nuestras audiencias a la realidad de los territorios, visibiliza los procesos
+            que acompaña ASONOG y da a conocer las acciones que contribuyen a la transformación de las comunidades.
+        </p>
+        <div class="strip">
+            ${coverage.map((f, i) => `
+                <img data-zoom src="${A + f}" alt="Cobertura institucional ${i + 1}">
+            `).join('')}
+        </div>
+    `,
+
+    // A quiénes llegamos
+    () => heading(2, 'Nuestra comunicación llega más lejos.', 'Facebook · 1 de enero al 11 de diciembre de 2026') + `
+        <div class="grid">
+            ${metric('699,7 mil', 'Visualizaciones', '+34%')}
+            ${metric('138,6 mil', 'Espectadores')}
+            ${metric('10 mil', 'Interacciones', '+13,8%')}
+            ${metric('1,4 mil', 'Seguidores del período', '+118,3%')}
+            ${metric('28,8 mil', 'Visitas', '+4,2%')}
+            ${metric('138', 'Clics en enlaces', '+102,9%')}
+        </div>
+
+        <h3>¿Quiénes nos siguen?</h3>
+        <div class="grid">
+            ${metric('12.576', 'Seguidores totales')}
+            ${metric('82%', 'En Honduras')}
+            ${metric('25–44', 'Edades predominantes')}
+        </div>
+
+        <div class="card">
+            <h3>Distribución por género</h3>
+            Mujeres · 64,8%
+            <div class="bar"><i style="width:64.8%"></i></div>
+            Hombres · 35,2%
+            <div class="bar"><i style="width:35.2%"></i></div>
+            <p>Principales ciudades: Tegucigalpa 17,1% · Santa Rosa de Copán 10,2% · San Pedro Sula 6,1%.</p>
+        </div>
+
+        <h3>Comparativa · 11 nov – 10 dic</h3>
+        <div class="grid">
+            ${metric('64', 'Contenidos publicados')}
+            ${metric('3,1×', 'Seguidores frente a páginas similares')}
+            ${metric('2.068', 'Interacciones')}
+        </div>
+        <p class="note">
+            Fuente: capturas de Meta Business Suite compartidas. Las visualizaciones no equivalen a personas únicas.
+            El perfil corresponde a seguidores. Ranking de publicaciones pendiente.
+        </p>
+    `,
+
+    // Nuestros avances
+    () => heading(3, 'Más allá de las publicaciones.', 'Construimos las bases de una comunicación más organizada y coherente.') + `
+        <div class="grid">
+            ${advance(
+                'Plantillas institucionales',
+                'Diseño de recursos para fortalecer la identidad visual y estandarizar materiales.',
+                '▤',
+                '▧'
+            )}
+            ${advance(
+                'Manual interno de comunicaciones',
+                'Desarrollo de lineamientos para orientar los procesos de comunicación.',
+                '▥',
+                '☰'
+            )}
+            ${advance(
+                'Repositorios de proyectos',
+                'Organización de materiales, recursos y evidencias.',
+                '▱',
+                '▤'
+            )}
+            ${advance(
+                'Nueva página web',
+                'Diseño de la propuesta institucional para su implementación en 2027.',
+                '▣',
+                '2027'
+            )}
+        </div>
+        <p class="note">Avances de desarrollo y organización; imágenes de estos recursos pendientes.</p>
+    `,
+
+    // Lo que viene
+    () => heading(4, 'Lo que viene.', 'Aprendizajes y prioridades para 2027') + `
+        <p class="bigquote">De comunicar acciones a comunicar procesos.</p>
+
+        <article class="plan">
+            <small>PRIORIDAD ESTRATÉGICA · 2027</small>
+            <h2>Plan de Comunicaciones</h2>
+            <p>
+                Se contará con un plan de comunicaciones para fortalecer la visibilización de cada proyecto,
+                articulando la planificación con los equipos técnicos desde el inicio.
+            </p>
+            <div class="steps">
+                <span>01 · Planificar</span>
+                <span>02 · Documentar</span>
+                <span>03 · Visibilizar</span>
+                <span>04 · Evaluar</span>
+            </div>
+        </article>
+
+        <div class="grid">
+            ${card('Planificación conjunta', 'Coordinar con los equipos técnicos desde el inicio de los procesos.')}
+            ${card('Documentación territorial', 'Fortalecer el registro de experiencias, resultados y voces comunitarias.')}
+            ${card('Comunicación digital', 'Implementar la página web y monitorear periódicamente las redes.')}
+            ${card('Organización interna', 'Consolidar los lineamientos y repositorios institucionales.')}
+        </div>
+        <p class="note">Prioridades propuestas para validación.</p>
+        <p class="motto">Comunicar también es <strong>transformar.</strong></p>
+    `
+];
+
+function show(i) {
+    current = i;
+    $('home').hidden = true;
+    $('detail').hidden = false;
+    $('content').innerHTML = pages[i]();
+    $('content').classList.remove('enter');
+    void $('content').offsetWidth;
+    $('content').classList.add('enter');
+
+    if (i === 1) animateMetrics();
+    window.scrollTo(0, 0);
+}
+
+function home() {
+    $('home').hidden = false;
+    $('detail').hidden = true;
+    window.scrollTo(0, 0);
+}
+
+$('folders').addEventListener('click', e => {
+    const b = e.target.closest('[data-section]');
+    if (b) show(+b.dataset.section);
+});
+
+$('back').onclick = home;
+
+$('full').onclick = async () => {
+    try {
+        if (document.fullscreenElement) {
+            await document.exitFullscreen();
+        } else {
+            await document.documentElement.requestFullscreen();
+        }
+    } catch {
+        alert('Usa F11 para pantalla completa.');
+    }
+};
+
+$('content').onclick = e => {
+    const image = e.target.matches('[data-zoom]')
+        ? e.target
+        : e.target.closest('.art-back')?.parentElement.querySelector('[data-zoom]');
+
+    if (image) {
+        $('large').src = image.src;
+        $('large').alt = image.alt;
+        $('viewer').showModal();
+    }
+};
+
+$('close').onclick = () => $('viewer').close();
+
+$('viewer').onclick = e => {
+    if (e.target === $('viewer')) $('viewer').close();
+};
+
+document.addEventListener('keydown', e => {
+    if ($('viewer').open || $('detail').hidden) return;
+    if (e.key === 'ArrowRight' && current < 3) show(current + 1);
+    if (e.key === 'ArrowLeft' && current > 0) show(current - 1);
+});
+
+let metricRun = 0;
+
+function animateMetrics() {
+    const run = ++metricRun;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const items = [...document.querySelectorAll('.metric,.change')]
+        .map(el => {
+            const original = el.textContent;
+            const m = original.match(/^([+]?)([\d.,]+)(.*)$/);
+            if (!m || m[3].startsWith('–')) return null;
+
+            const value = Number(m[2].replace(/\./g, '').replace(',', '.'));
+            const decimals = m[2].includes(',') ? m[2].split(',')[1].length : 0;
+            return { el, original, m, value, decimals };
+        })
+        .filter(Boolean);
+
+    const start = performance.now();
+
+    function frame(now) {
+        if (run !== metricRun || current !== 1 || $('detail').hidden) return;
+
+        const p = Math.min(1, (now - start) / 1800);
+        const q = 1 - (1 - p) ** 3;
+
+        items.forEach(({ el, original, m, value, decimals }) => {
+            el.textContent = p === 1
+                ? original
+                : m[1] + (value * q).toLocaleString('de-DE', {
+                    minimumFractionDigits: decimals,
+                    maximumFractionDigits: decimals
+                }) + m[3];
+        });
+
+        if (p < 1) requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+}

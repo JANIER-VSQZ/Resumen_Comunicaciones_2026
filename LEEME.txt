@@ -1,0 +1,11 @@
+ASONOG — Un año comunicando 2026
+1. Extrae el ZIP completo.
+2. Abre la carpeta en Visual Studio Code.
+3. Abre index.html directamente en Chrome o usa Live Server.
+No requiere npm, instalación ni conexión para las imágenes locales.
+Los enlaces de Facebook sí requieren internet y acceso a Facebook.
+Edita app.js para cambiar textos, métricas y galerías; style.css para diseño.
+Versión preliminar: falta confirmar la clasificación de enlaces, ranking de publicaciones y materiales de iniciativas adicionales y avances internos.
+Guion de 5 minutos: introducción 15 s; campañas y cobertura 90 s; métricas 75 s; avances 60 s; aprendizajes 60 s.
+
+Versión 2: inicio renovado, carpetas flotantes, galería y métricas animadas. Las carpetas de avances usan documentos ilustrativos hasta recibir las capturas. Defensores ambientales reutiliza provisionalmente la pieza de Guardianes del Ambiente. Los enlaces de Facebook aún no están asociados a campañas.
