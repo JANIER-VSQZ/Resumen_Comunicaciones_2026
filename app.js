@@ -15,6 +15,8 @@ const imgs = {
     plantillas2: 'plantillas2.jpeg',
     repositorio: 'repositorio1.png',
     repositorio2: 'repositorio2.png',
+    pagina: 'pagina1.png',
+    pagina2027: 'pagina2027.png',
 };
 
 const coverage = [
@@ -39,7 +41,7 @@ const links = [
 const sections = [
     ['Qué comunicamos', 'Campañas y cobertura', imgs.guardian, imgs.mujer],
     ['A quiénes llegamos', 'Resultados y audiencia', '699 mil', '+34%'],
-    ['Nuestros avances', 'Fortalecimiento institucional', '▤', '▣'],
+    ['Nuestros avances', 'Fortalecimiento institucional', imgs.plantillas1, imgs.pagina2027],
     ['Lo que viene', 'Prioridades 2027', '2026', '2027']
 ];
 
@@ -48,10 +50,11 @@ let current = 0;
 
 const paperImage = (file, position) => `<img class="paper ${position}" src="${A + file}" alt="">`;
 
-const paper = (x, c) => x.endsWith('.webp')
-    ? paperImage(x, c)
-    : `<span class="paper ${c}">${x}</span>`;
-
+const paper = (x, c) =>
+    ['.webp', '.png', '.jpg', '.jpeg'].some(ext => x.toLowerCase().endsWith(ext))
+        ? paperImage(x, c)
+        : `<span class="paper ${c}">${x}</span>`;
+        
 $('folders').innerHTML = sections.map((s, i) => `
     <button class="folder" data-section="${i}">
         <span class="rear"></span>
@@ -74,6 +77,7 @@ const art = (name, file, desc, stats = []) => `
         <div class="card art-back">
             <p>${desc}</p>
             ${stats.length ? `
+                <p><b>Productos:</b></p>
                 <ul class="art-stats" aria-label="Estadísticas de la campaña">
                     ${stats.map(stat => `<li>${stat}</li>`).join('')}
                 </ul>
@@ -102,11 +106,13 @@ const metric = (value, label) => `
     </article>
 `;
 
+const audiencePercent = value => `${value.toLocaleString('es-ES')}%`;
+
 const audienceBar = (label, percent, max = 100, prefix = '') => `
     <li class="audience-bar" data-entrance="bar">
         <div class="audience-bar-label">
             <span>${label}</span>
-            <strong class="metric">${prefix}${percent.toLocaleString('es-ES')}%</strong>
+            <strong class="metric">${prefix}${audiencePercent(percent)}</strong>
         </div>
         <div class="audience-bar-track" aria-hidden="true">
             <span style="width: ${(percent / max * 100).toFixed(2)}%"></span>
@@ -115,6 +121,8 @@ const audienceBar = (label, percent, max = 100, prefix = '') => `
 `;
 
 const audienceGrowthMax = 125;
+const audienceWomenShare = 64.8;
+const audienceCityScale = 20;
 
 const advance = (name, description, firstImage, secondImage) => `
     <article class="advance">
@@ -229,19 +237,44 @@ const pages = [
 
             <section class="audience-section" aria-labelledby="audience-profile-title">
                 <h3 id="audience-profile-title">¿Quiénes nos siguen?</h3>
-                <div class="audience-metrics">
-                    ${metric('12.576', 'Seguidores totales')}
-                    ${metric('82%', 'En Honduras')}
-                    ${metric('25–44', 'Edades predominantes')}
+                <dl class="audience-profile-metrics">
+                    <div>
+                        <dt>Comunidad total</dt>
+                        <dd><strong class="metric">12.576</strong><span>Seguidores</span></dd>
+                    </div>
+                    <div>
+                        <dt>Audiencia nacional</dt>
+                        <dd><strong class="metric">82%</strong><span>Honduras</span></dd>
+                    </div>
+                    <div>
+                        <dt>Edad predominante</dt>
+                        <dd><strong class="metric">25–44</strong><span>Años</span></dd>
+                    </div>
+                </dl>
+                <div class="audience-profile-charts">
+                    <section class="audience-panel audience-demographics audience-gender" aria-labelledby="audience-gender-title">
+                        <h4 id="audience-gender-title">Distribución por género</h4>
+                        <div class="audience-donut" style="--audience-women-share: ${audienceWomenShare}%" aria-hidden="true">
+                            <div class="audience-donut-center">
+                                <strong>${audiencePercent(audienceWomenShare)}</strong>
+                                <span>Mujeres</span>
+                            </div>
+                        </div>
+                        <ul class="audience-gender-legend" role="list">
+                            <li><span>Mujeres</span><strong>${audiencePercent(audienceWomenShare)}</strong></li>
+                            <li><span>Hombres</span><strong>${audiencePercent(100 - audienceWomenShare)}</strong></li>
+                        </ul>
+                    </section>
+                    <section class="audience-panel audience-demographics audience-cities" aria-labelledby="audience-cities-title">
+                        <h4 id="audience-cities-title">Principales ciudades</h4>
+                        <ul class="audience-bars" role="list">
+                            ${audienceBar('Tegucigalpa', 17.1, audienceCityScale)}
+                            ${audienceBar('Santa Rosa de Copán', 10.2, audienceCityScale)}
+                            ${audienceBar('San Pedro Sula', 6.1, audienceCityScale)}
+                        </ul>
+                        <p class="audience-cities-caption">Ciudades con mayor presencia de seguidores.</p>
+                    </section>
                 </div>
-                <section class="audience-panel audience-demographics" aria-labelledby="audience-gender-title">
-                    <h4 id="audience-gender-title">Distribución por género</h4>
-                    <ul class="audience-bars" role="list">
-                        ${audienceBar('Mujeres', 64.8)}
-                        ${audienceBar('Hombres', 35.2)}
-                    </ul>
-                    <p class="audience-caption">Principales ciudades · Tegucigalpa 17,1% · Santa Rosa de Copán 10,2% · San Pedro Sula 6,1%.</p>
-                </section>
             </section>
 
             <section class="audience-section" aria-labelledby="audience-comparison-title">
@@ -266,14 +299,14 @@ const pages = [
             ${advance(
                 'Plantillas institucionales',
                 'Diseño de recursos para fortalecer la identidad visual y estandarizar materiales.',
-                'plantillas1.jpeg',
-                'plantillas2.jpeg'
+                imgs.plantillas1,
+                imgs.plantillas2,
             )}
             ${advance(
                 'Manual interno de comunicaciones',
                 'Desarrollo de lineamientos para orientar los procesos de comunicación.',
-                'protocolo.jpeg',
-                'protocolo2.jpeg'
+                imgs.protocolo1,
+                imgs.protocolo2,
             )}
             ${advance(
                 'Repositorios de proyectos',
@@ -284,8 +317,8 @@ const pages = [
             ${advance(
                 'Nueva página web',
                 'Diseño de la propuesta institucional para su implementación en 2027.',
-                'pagina1.png',
-                'pagina2027.png'
+                imgs.pagina,
+                imgs.pagina2027,
             )}
         </div>
         <p class="note">Algunas imágenes de los avances están pendientes.</p>

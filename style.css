@@ -203,8 +203,129 @@
     line-height: 1.35;
 }
 
+.audience-profile-metrics,
 .audience-demographics {
-    margin-top: 14px;
+    border-radius: 20px;
+    background: #261635;
+}
+
+.audience-profile-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: clamp(16px, 2.2vw, 24px);
+}
+
+.audience-profile-metrics dt {
+    color: #deb3fb;
+}
+
+.audience-profile-metrics dd {
+    display: grid;
+    gap: 18px;
+    margin: 12px 0 0;
+}
+
+.audience-profile-metrics .metric {
+    color: #deb3fb;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.1;
+}
+
+.audience-profile-charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.audience-demographics {
+    padding: clamp(16px, 2vw, 22px);
+    border: 0;
+}
+
+.audience-gender {
+    --audience-women-color: #c38ee8;
+    --audience-men-color: #60407c;
+}
+
+.audience-donut {
+    display: grid;
+    place-items: center;
+    width: min(100%, 244px);
+    aspect-ratio: 1;
+    margin: 32px auto 42px;
+    border-radius: 50%;
+    background: conic-gradient(var(--audience-women-color) var(--audience-women-share), var(--audience-men-color) 0);
+}
+
+.audience-donut-center {
+    display: grid;
+    place-content: center;
+    width: 66%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #261635;
+    text-align: center;
+}
+
+.audience-donut-center strong {
+    font-size: clamp(1.75rem, 4.5vw, 2.65rem);
+    line-height: 1.1;
+}
+
+.audience-donut-center span {
+    margin-top: 4px;
+    color: #deb3fb;
+    font-size: 1.2rem;
+}
+
+.audience-gender-legend {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.audience-gender-legend li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.audience-gender-legend li span::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--audience-women-color);
+}
+
+.audience-gender-legend li + li span::before {
+    background: var(--audience-men-color);
+}
+
+.audience-cities .audience-bars {
+    gap: 22px;
+    margin-top: 26px;
+}
+
+.audience-cities .audience-bar-track {
+    height: 4px;
+}
+
+.audience-cities .audience-bar-track > span {
+    background: #c38ee8;
+}
+
+.audience-cities-caption {
+    margin: 22px 0 0;
+    color: var(--muted);
+    line-height: 1.5;
 }
 
 .audience-page > .note {
@@ -227,9 +348,24 @@
     }
 }
 
+@media (max-width: 620px) {
+    .audience-profile-charts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 @media (max-width: 520px) {
     .audience-metrics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .audience-profile-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .audience-profile-metrics dd {
+        gap: 4px;
+        margin-top: 4px;
     }
 }
 
