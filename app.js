@@ -90,13 +90,6 @@ const art = (name, file, desc, stats = []) => `
     </article>
 `;
 
-const card = (name, desc) => `
-    <article class="card">
-        <h3>${name}</h3>
-        <p>${desc}</p>
-    </article>
-`;
-
 const heading = (n, t, d) => `
     <p class="eyebrow">CARPETA 0${n}</p>
     <h2>${t}</h2>
@@ -329,32 +322,56 @@ const pages = [
     `,
 
     // Lo que viene
-    () => heading(4, 'Lo que viene.', 'Aprendizajes y prioridades para 2027') + `
-        <p class="bigquote">De comunicar acciones a comunicar procesos.</p>
+    () => `
+        <div class="future-page">
+            <section class="future-hero" aria-labelledby="future-title">
+                <div class="future-hero-copy">
+                    <p class="eyebrow">CARPETA 04</p>
+                    <h2 id="future-title">Lo que viene.</h2>
+                    <p class="lead">Aprendizajes y prioridades para 2027</p>
+                    <p class="future-shift">De comunicar acciones<br><strong>a comunicar procesos.</strong></p>
+                </div>
+                <div class="future-hero-art" aria-hidden="true">
+                    <img src="${A + imgs.año2}" alt="" width="331" height="365">
+                </div>
+            </section>
 
-        <article class="plan">
-            <small>PRIORIDAD ESTRATÉGICA · 2027</small>
-            <h2>Plan de Comunicaciones</h2>
-            <p>
-                Se contará con un plan de comunicaciones para fortalecer la visibilización de cada proyecto,
-                articulando la planificación con los equipos técnicos desde el inicio.
-            </p>
-            <div class="steps">
-                <span>01 · Planificar</span>
-                <span>02 · Documentar</span>
-                <span>03 · Visibilizar</span>
-                <span>04 · Evaluar</span>
-            </div>
-        </article>
+            <section class="future-plan" aria-labelledby="future-plan-title" data-entrance="card">
+                <p class="eyebrow">PRIORIDAD ESTRATÉGICA · 2027</p>
+                <h3 id="future-plan-title">Plan de Comunicaciones</h3>
+                <p class="future-plan-summary">
+                    Se contará con un plan de comunicaciones para fortalecer la visibilización de cada proyecto,
+                    articulando la planificación con los equipos técnicos desde el inicio.
+                </p>
+                <ol class="future-steps" role="list" aria-label="Etapas del plan">
+                    <li><span class="future-step-number" aria-hidden="true">01</span>Planificar</li>
+                    <li><span class="future-step-number" aria-hidden="true">02</span>Documentar</li>
+                    <li><span class="future-step-number" aria-hidden="true">03</span>Visibilizar</li>
+                    <li><span class="future-step-number" aria-hidden="true">04</span>Evaluar</li>
+                </ol>
+            </section>
 
-        <div class="grid">
-            ${card('Planificación conjunta', 'Coordinar con los equipos técnicos desde el inicio de los procesos.')}
-            ${card('Documentación territorial', 'Fortalecer el registro de experiencias, resultados y voces comunitarias.')}
-            ${card('Comunicación digital', 'Implementar la página web y monitorear periódicamente las redes.')}
-            ${card('Organización interna', 'Consolidar los lineamientos y repositorios institucionales.')}
+            <section class="future-priorities" aria-labelledby="future-priorities-title">
+                <div class="future-priorities-heading">
+                    <h3 id="future-priorities-title">Líneas de trabajo</h3>
+                </div>
+                <div class="future-priorities-grid">
+                    ${[
+                        ['Planificación conjunta', 'Coordinar con los equipos técnicos desde el inicio de los procesos.'],
+                        ['Documentación territorial', 'Fortalecer el registro de experiencias, resultados y voces comunitarias.'],
+                        ['Comunicación digital', 'Implementar la página web y monitorear periódicamente las redes.'],
+                        ['Organización interna', 'Consolidar los lineamientos y repositorios institucionales.']
+                    ].map(([title, desc]) => `
+                        <article class="card future-priority" data-entrance="card">
+                            <h4>${title}</h4>
+                            <p>${desc}</p>
+                        </article>
+                    `).join('')}
+                </div>
+            </section>
+
+            <p class="motto future-closing" data-entrance="card">Comunicar también es <strong>transformar.</strong></p>
         </div>
-        <p class="note">Prioridades propuestas para validación.</p>
-        <p class="motto">Comunicar también es <strong>transformar.</strong></p>
     `
 ];
 
