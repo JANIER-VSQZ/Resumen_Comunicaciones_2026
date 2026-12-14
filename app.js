@@ -17,6 +17,8 @@ const imgs = {
     repositorio2: 'repositorio2.png',
     pagina: 'pagina1.png',
     pagina2027: 'pagina2027.png',
+    año1: '2026.jpeg',
+    año2: '2027.jpeg',
 };
 
 const coverage = [
@@ -42,7 +44,7 @@ const sections = [
     ['Qué comunicamos', 'Campañas y cobertura', imgs.guardian, imgs.mujer],
     ['A quiénes llegamos', 'Resultados y audiencia', '699 mil', '+34%'],
     ['Nuestros avances', 'Fortalecimiento institucional', imgs.plantillas1, imgs.pagina2027],
-    ['Lo que viene', 'Prioridades 2027', '2026', '2027']
+    ['Lo que viene', 'Prioridades 2027', imgs.año1, imgs.año2]
 ];
 
 const $ = id => document.getElementById(id);
@@ -54,7 +56,7 @@ const paper = (x, c) =>
     ['.webp', '.png', '.jpg', '.jpeg'].some(ext => x.toLowerCase().endsWith(ext))
         ? paperImage(x, c)
         : `<span class="paper ${c}">${x}</span>`;
-        
+
 $('folders').innerHTML = sections.map((s, i) => `
     <button class="folder" data-section="${i}">
         <span class="rear"></span>
