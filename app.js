@@ -122,7 +122,7 @@ const audienceWomenShare = 64.8;
 const audienceCityScale = 20;
 
 const advance = (name, description, firstImage, secondImage) => `
-    <article class="advance">
+    <article class="advance" data-entrance="card">
         <div class="folder mini" aria-hidden="true">
             <span class="rear"></span>
             ${firstImage ? paperImage(firstImage, 'one') : ''}
@@ -177,7 +177,7 @@ const pages = [
                 'Accesibilidad universal y reforma de la Ley de Protección de los Hondureños Migrantes y sus Familias',
                 imgs.inclusion,
                 'Visibilizar la importancia de la inclusión, la accesibilidad y la protección de los derechos de la población migrante.',
-                ['10 videos', '10 infografias, 4 cuñas radiales']
+                ['10 videos', '10 infografias', '4 cuñas radiales']
             )}
             ${art(
                 'Crisis Migratoria',
@@ -318,7 +318,6 @@ const pages = [
                 imgs.pagina2027,
             )}
         </div>
-        <p class="note">Algunas imágenes de los avances están pendientes.</p>
     `,
 
     // Lo que viene

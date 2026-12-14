@@ -4,16 +4,44 @@
 
 :root {
     color-scheme: dark;
-    --ink: #f7efff;
-    --muted: #cbb5e3;
-    --violet: #b975ff
+
+    /* Fondos y escala violeta */
+    --color-bg: #190a2c;
+    --color-surface: #231431;
+    --color-surface-raised: #302041;
+    --color-violet-dark: #4c2472;
+    --color-violet-strong: #67349a;
+    --color-violet: #9b60d7;
+    --color-accent: #ddbaff;
+
+    /* Texto y estados */
+    --color-text: #f7efff;
+    --color-text-muted: #cbb5e3;
+    --color-positive: #b6f3c8;
+    --color-focus: var(--color-accent);
+
+    /* Bordes, luces y sombras */
+    --color-border: color-mix(in srgb, var(--color-accent) 23%, transparent);
+    --color-border-strong: color-mix(in srgb, var(--color-accent) 48%, transparent);
+    --color-highlight: color-mix(in srgb, var(--color-text) 8%, transparent);
+    --color-glow: color-mix(in srgb, var(--color-violet) 24%, transparent);
+    --color-shadow: #0b0415;
+    --color-shadow-soft: color-mix(in srgb, var(--color-shadow) 42%, transparent);
+    --color-shadow-deep: color-mix(in srgb, var(--color-shadow) 76%, transparent);
+
+    /* Series de los gráficos */
+    --color-chart-primary: color-mix(in srgb, var(--color-accent) 55%, var(--color-violet));
+    --color-chart-secondary: color-mix(in srgb, var(--color-violet) 24%, var(--color-violet-dark));
+    --color-chart-track: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface-raised));
 }
 
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    color: var(--ink);
-    background: radial-gradient(ellipse at 75% 15%, #59228b 0, transparent 48%), radial-gradient(ellipse at 15% 85%, #39145d, transparent 55%), #190a2c;
+    color: var(--color-text);
+    background: radial-gradient(ellipse at 75% 15%, var(--color-violet-dark), transparent 48%),
+        radial-gradient(ellipse at 15% 85%, var(--color-surface-raised), transparent 55%),
+        var(--color-bg);
     min-height: 100vh
 }
 
@@ -23,7 +51,7 @@ footer {
     align-items: center;
     gap: 20px;
     padding: 18px 5vw;
-    border-bottom: 1px solid #ffffff20
+    border-bottom: 1px solid var(--color-border)
 }
 
 header img {
@@ -36,7 +64,7 @@ header span,
 footer {
     font-size: 11px;
     letter-spacing: 1.5px;
-    color: var(--muted)
+    color: var(--color-text-muted)
 }
 
 header button {
@@ -47,8 +75,8 @@ button,
 a.link {
     font: inherit;
     color: inherit;
-    background: #ffffff12;
-    border: 1px solid #ffffff30;
+    background: var(--color-highlight);
+    border: 1px solid var(--color-border-strong);
     border-radius: 30px;
     padding: 10px 17px;
     cursor: pointer;
@@ -57,12 +85,12 @@ a.link {
 
 button:hover,
 a.link:hover {
-    background: #a45cf04d
+    background: var(--color-glow)
 }
 
 button:focus-visible,
 a:focus-visible {
-    outline: 3px solid #e6c4ff
+    outline: 3px solid var(--color-focus)
 }
 
 main {
@@ -80,7 +108,7 @@ h1 {
 
 h1 em {
     font-style: normal;
-    color: #d1a1ff
+    color: var(--color-accent)
 }
 
 h2 {
@@ -97,12 +125,12 @@ h3 {
 .eyebrow {
     font-size: 11px;
     letter-spacing: 3px;
-    color: #d5b0ff
+    color: var(--color-accent)
 }
 
 .lead {
     font-size: clamp(17px, 2vw, 25px);
-    color: var(--muted)
+    color: var(--color-text-muted)
 }
 
 .folders {
@@ -133,8 +161,8 @@ h3 {
     position: absolute;
     inset: 55px 4px 12px;
     border-radius: 18px;
-    background: linear-gradient(135deg, #c184ff, #6422a3);
-    box-shadow: 0 20px 30px #0005
+    background: linear-gradient(135deg, var(--color-violet), var(--color-violet-strong));
+    box-shadow: 0 20px 30px var(--color-shadow-soft)
 }
 
 .folder .rear:before {
@@ -145,7 +173,7 @@ h3 {
     width: 45%;
     height: 25px;
     border-radius: 12px 12px 0 0;
-    background: #a961e7
+    background: var(--color-violet)
 }
 
 .paper {
@@ -154,12 +182,12 @@ h3 {
     width: 43%;
     height: 145px;
     object-fit: cover;
-    border: 4px solid #e9d9ff;
+    border: 4px solid var(--color-text-muted);
     border-radius: 8px;
-    box-shadow: 0 5px 15px #0005;
+    box-shadow: 0 5px 15px var(--color-shadow-soft);
     transition: transform .35s;
-    background: #e4c8ff;
-    color: #54216f;
+    background: var(--color-accent);
+    color: var(--color-violet-dark);
     display: grid;
     place-items: center;
     font-size: 32px;
@@ -188,10 +216,13 @@ h3 {
     position: absolute;
     inset: 105px 0 0;
     padding: 20px 15px;
-    border: 1px solid #e4b9ff88;
+    border: 1px solid var(--color-border-strong);
     border-radius: 18px;
-    background: linear-gradient(150deg, #b66df4, #7926b8 55%, #511483);
-    box-shadow: inset 0 2px 4px #ffffff60, 0 16px 30px #0005;
+    background: linear-gradient(150deg,
+        color-mix(in srgb, var(--color-violet) 35%, var(--color-violet-strong)),
+        var(--color-violet-strong) 40%, var(--color-violet-dark));
+    box-shadow: inset 0 2px 4px var(--color-border-strong), 0 20px 36px var(--color-shadow-soft);
+    color: var(--color-text);
     display: flex;
     flex-direction: column;
     justify-content: center
@@ -199,7 +230,6 @@ h3 {
 
 .front small {
     letter-spacing: 2px;
-    color: #e8cfff;
     font-size: 10px
 }
 
@@ -210,12 +240,11 @@ h3 {
 }
 
 .front span {
-    font-size: 12px;
-    color: #e7d0ff
+    font-size: 12px
 }
 
 .hint {
-    color: var(--muted);
+    color: var(--color-text-muted);
     font-size: 13px;
     margin-top: 30px
 }
@@ -251,40 +280,40 @@ nav {
 }
 
 .card {
-    background: #ffffff0c;
-    border: 1px solid #ffffff24;
+    background: var(--color-highlight);
+    border: 1px solid var(--color-border);
     border-radius: 18px;
     overflow: hidden;
     padding: 20px
 }
 
 .card p {
-    color: var(--muted);
+    color: var(--color-text-muted);
     line-height: 1.5;
     margin: 8px 0
 }
 
 .card strong.metric {
     font-size: clamp(34px, 4vw, 55px);
-    color: #d8b3ff;
+    color: var(--color-accent);
     display: block
 }
 
 .note {
-    color: var(--muted);
+    color: var(--color-text-muted);
     font-size: 13px;
     line-height: 1.5
 }
 
 footer {
-    border-top: 1px solid #ffffff20;
+    border-top: 1px solid var(--color-border);
     border-bottom: 0;
     justify-content: space-between
 }
 
 dialog {
-    background: #170b25;
-    border: 1px solid #b975ff;
+    background: var(--color-surface);
+    border: 1px solid var(--color-violet);
     border-radius: 16px;
     max-width: 94vw;
     max-height: 94vh;
@@ -292,7 +321,7 @@ dialog {
 }
 
 dialog::backdrop {
-    background: #000c
+    background: var(--color-shadow-deep)
 }
 
 dialog img {
@@ -377,14 +406,14 @@ dialog button {
     font-family: Georgia, serif;
     font-style: italic;
     font-size: clamp(18px, 2.4vw, 30px);
-    color: #e6d3fa;
+    color: var(--color-text-muted);
     text-align: center;
     margin: 52px 0 0;
     letter-spacing: -.025em
 }
 
 .motto strong {
-    color: #d6a1ff;
+    color: var(--color-accent);
     font-weight: normal
 }
 
@@ -419,11 +448,6 @@ dialog button {
 
 .folder:hover {
     animation-play-state: paused
-}
-
-.front {
-    background: linear-gradient(150deg, #c98aff 0%, #9b49e0 35%, #6520a5 75%, #45116e);
-    box-shadow: inset 0 2px 4px #ffffff90, 0 20px 36px #0006
 }
 
 .enter {
@@ -461,7 +485,7 @@ dialog button {
 }
 
 .advance p {
-    color: var(--muted);
+    color: var(--color-text-muted);
     line-height: 1.5;
     margin: 25px 0 0
 }
@@ -497,8 +521,8 @@ dialog button {
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: 12px;
-    background: #ffffff08;
-    box-shadow: 0 12px 28px #0004;
+    background: var(--color-highlight);
+    box-shadow: 0 12px 28px var(--color-shadow-soft);
     cursor: zoom-in;
     transition: scale .35s;
 }
@@ -542,9 +566,9 @@ dialog button {
 
 .audience-panel {
     padding: clamp(20px, 3vw, 40px);
-    border: 1px solid #e4b9ff20;
+    border: 1px solid var(--color-border);
     border-radius: 24px;
-    background: #221231;
+    background: var(--color-surface);
 }
 
 .audience-summary .eyebrow {
@@ -566,13 +590,13 @@ dialog button {
 
 .audience-period {
     margin: 0 0 16px;
-    color: #e1c1f8;
+    color: var(--color-accent);
     font-size: 1rem;
     text-transform: uppercase;
 }
 
 .audience-figure {
-    color: #deb3fb;
+    color: var(--color-accent);
 }
 
 .audience-figure .metric {
@@ -596,7 +620,7 @@ dialog button {
 
 .audience-growth {
     margin: 14px 0 0;
-    color: #b6f3c8;
+    color: var(--color-positive);
     font-size: 1.125rem;
 }
 
@@ -626,7 +650,7 @@ dialog button {
 }
 
 .audience-bar-label .metric {
-    color: #deb3fb;
+    color: var(--color-accent);
     white-space: nowrap;
 }
 
@@ -634,22 +658,22 @@ dialog button {
     height: 16px;
     overflow: hidden;
     border-radius: 999px;
-    background: #422852;
+    background: var(--color-chart-track);
 }
 
 .audience-bar-track>span {
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: #b685e7;
+    background: var(--color-chart-primary);
     transform-origin: left;
 }
 
 .audience-panel .audience-caption {
     margin: 28px 0 0;
     padding-top: 18px;
-    border-top: 1px solid #d9adf740;
-    color: var(--muted);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
     line-height: 1.5;
 }
 
@@ -669,18 +693,18 @@ dialog button {
 
 .audience-metrics .card {
     padding: clamp(12px, 1.5vw, 22px);
-    background: #221231;
+    background: var(--color-surface);
 }
 
 .audience-metrics .card .metric {
-    color: #deb3fb;
+    color: var(--color-accent);
     font-size: clamp(1.45rem, 3vw, 2.5rem);
     line-height: 1.1;
 }
 
 .audience-metrics h4 {
     margin: 8px 0 0;
-    color: var(--muted);
+    color: var(--color-text-muted);
     font-size: .95rem;
     font-weight: 500;
     line-height: 1.35;
@@ -689,7 +713,7 @@ dialog button {
 .audience-profile-metrics,
 .audience-demographics {
     border-radius: 20px;
-    background: #261635;
+    background: var(--color-surface-raised);
 }
 
 .audience-profile-metrics {
@@ -701,7 +725,7 @@ dialog button {
 }
 
 .audience-profile-metrics dt {
-    color: #deb3fb;
+    color: var(--color-accent);
 }
 
 .audience-profile-metrics dd {
@@ -711,7 +735,7 @@ dialog button {
 }
 
 .audience-profile-metrics .metric {
-    color: #deb3fb;
+    color: var(--color-accent);
     font-size: clamp(1.5rem, 3vw, 2rem);
     line-height: 1.1;
 }
@@ -729,8 +753,8 @@ dialog button {
 }
 
 .audience-gender {
-    --audience-women-color: #c38ee8;
-    --audience-men-color: #60407c;
+    --audience-women-color: var(--color-chart-primary);
+    --audience-men-color: var(--color-chart-secondary);
 }
 
 .audience-donut {
@@ -749,7 +773,7 @@ dialog button {
     width: 66%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: #261635;
+    background: var(--color-surface-raised);
     text-align: center;
 }
 
@@ -760,7 +784,7 @@ dialog button {
 
 .audience-donut-center span {
     margin-top: 4px;
-    color: #deb3fb;
+    color: var(--color-accent);
     font-size: 1.2rem;
 }
 
@@ -801,13 +825,9 @@ dialog button {
     height: 4px;
 }
 
-.audience-cities .audience-bar-track>span {
-    background: #c38ee8;
-}
-
 .audience-cities-caption {
     margin: 22px 0 0;
-    color: var(--muted);
+    color: var(--color-text-muted);
     line-height: 1.5;
 }
 
@@ -896,7 +916,7 @@ dialog button {
 .art-front,
 .art-back {
     grid-area: 1 / 1;
-    background: linear-gradient(145deg, #ffffff16, #ffffff06);
+    background: linear-gradient(145deg, var(--color-surface-raised), var(--color-surface));
     backface-visibility: hidden;
     transition: transform .45s ease;
 }
@@ -911,7 +931,7 @@ dialog button {
     width: 100%;
     height: clamp(180px, 19vw, 285px);
     object-fit: contain;
-    background: #120a20;
+    background: var(--color-bg);
     cursor: zoom-in;
 }
 
@@ -938,10 +958,10 @@ dialog button {
 
 .art-stats li {
     padding: 4px 9px;
-    border: 1px solid #d5b0ff66;
+    border: 1px solid var(--color-border-strong);
     border-radius: 999px;
-    background: #b975ff26;
-    color: var(--ink);
+    background: var(--color-glow);
+    color: var(--color-text);
     font-size: .8125rem;
     font-weight: 600;
     line-height: 1.2;
@@ -949,7 +969,7 @@ dialog button {
 
 .art:focus-visible {
     --card-rotation: 180deg;
-    outline: 3px solid #e6c4ff;
+    outline: 3px solid var(--color-focus);
 }
 
 @media (hover: hover) {
@@ -983,9 +1003,9 @@ dialog button {
 .future-hero,
 .future-plan {
     padding: var(--future-padding);
-    border: 1px solid #c892ff45;
+    border: 1px solid var(--color-border);
     border-radius: clamp(22px, 3vw, 36px);
-    box-shadow: inset 0 1px #efd8ff22, 0 22px 42px -24px #0b0412d9;
+    box-shadow: inset 0 1px var(--color-border), 0 22px 42px -24px var(--color-shadow-deep);
 }
 
 .future-hero {
@@ -995,8 +1015,8 @@ dialog button {
     grid-template-columns: minmax(0, 1fr) minmax(0, .78fr);
     align-items: center;
     overflow: hidden;
-    background: radial-gradient(ellipse at 85% 35%, #743e99a8, transparent 56%),
-        linear-gradient(125deg, #341448, #22112f 48%, #2b1744);
+    background: radial-gradient(ellipse at 85% 35%, color-mix(in srgb, var(--color-violet-strong) 65%, transparent), transparent 56%),
+        linear-gradient(125deg, var(--color-surface-raised), var(--color-surface) 48%, var(--color-surface-raised));
 }
 
 .future-hero::before {
@@ -1004,10 +1024,10 @@ dialog button {
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: linear-gradient(#e7c7ff20 1px, transparent 1px),
-        linear-gradient(90deg, #e7c7ff20 1px, transparent 1px);
+    background: linear-gradient(var(--color-highlight) 1px, transparent 1px),
+        linear-gradient(90deg, var(--color-highlight) 1px, transparent 1px);
     background-size: 30px 30px;
-    mask-image: radial-gradient(ellipse at 83% 50%, #000, transparent 67%);
+    mask-image: radial-gradient(ellipse at 83% 50%, black, transparent 67%);
     pointer-events: none;
 }
 
@@ -1031,14 +1051,14 @@ dialog button {
 .future-shift {
     margin: clamp(20px, 3vw, 36px) 0 0;
     padding-left: 16px;
-    border-left: 2px solid #c69afa;
-    color: #e1cdec;
+    border-left: 2px solid var(--color-accent);
+    color: var(--color-text-muted);
     font-size: clamp(1.125rem, 2.1vw, 1.8rem);
     line-height: 1.25;
 }
 
 .future-shift strong {
-    color: #f8edff;
+    color: var(--color-text);
 }
 
 .future-hero-art {
@@ -1056,13 +1076,13 @@ dialog button {
     content: '';
     position: absolute;
     z-index: -1;
-    border: 1px solid #e6bfff59;
+    border: 1px solid var(--color-border-strong);
 }
 
 .future-hero-art::before {
     inset: 13% -3%;
     border-radius: 50%;
-    box-shadow: 0 0 0 14px #e6bfff0d, 0 0 36px #b975ff40;
+    box-shadow: 0 0 0 14px var(--color-highlight), 0 0 36px var(--color-glow);
     transform: rotate(-21deg);
 }
 
@@ -1070,8 +1090,8 @@ dialog button {
     inline-size: 58%;
     aspect-ratio: .91;
     border-radius: 11px;
-    background: linear-gradient(145deg, #754ca7, #352046);
-    box-shadow: 0 13px 26px #10061e80;
+    background: linear-gradient(145deg, var(--color-violet-strong), var(--color-surface-raised));
+    box-shadow: 0 13px 26px var(--color-shadow-soft);
     transform: translate(-11%, 3%) rotate(-12deg);
 }
 
@@ -1079,14 +1099,14 @@ dialog button {
     display: block;
     inline-size: 58%;
     block-size: auto;
-    border: 1px solid #f7ddc9a6;
+    border: 1px solid var(--color-border-strong);
     border-radius: 11px;
-    box-shadow: 0 16px 32px #160820a6;
+    box-shadow: 0 16px 32px var(--color-shadow-deep);
     transform: translateX(5%) rotate(8deg);
 }
 
 .future-plan {
-    background: linear-gradient(150deg, #352047, #241332 58%);
+    background: linear-gradient(150deg, var(--color-surface-raised), var(--color-surface) 58%);
 }
 
 .future-plan h3,
@@ -1104,7 +1124,7 @@ dialog button {
 .future-plan-summary {
     max-width: 68ch;
     margin: 12px 0 0;
-    color: var(--muted);
+    color: var(--color-text-muted);
     font-size: clamp(1rem, 1.55vw, 1.2rem);
     line-height: 1.55;
 }
@@ -1125,8 +1145,8 @@ dialog button {
     position: absolute;
     inset: calc(var(--step-size) / 2 - 1px) 12.5% auto;
     height: 2px;
-    background: linear-gradient(90deg, #9c6ede, #e7b6f9);
-    box-shadow: 0 0 12px #bc88ff73;
+    background: linear-gradient(90deg, var(--color-violet), var(--color-accent));
+    box-shadow: 0 0 12px var(--color-glow);
     transform-origin: top left;
 }
 
@@ -1144,12 +1164,23 @@ dialog button {
     place-items: center;
     inline-size: var(--step-size);
     aspect-ratio: 1;
-    border: 1px solid #b987e7;
+    border: 1px solid var(--color-violet);
     border-radius: 50%;
-    background: linear-gradient(145deg, #573681, #2b1a42);
-    box-shadow: 0 0 0 4px #c58bff20;
-    color: #f4e5ff;
+    background: linear-gradient(145deg, var(--color-violet-strong), var(--color-surface-raised));
+    box-shadow: 0 0 0 4px var(--color-glow);
+    color: var(--color-text);
     font-size: .8125rem;
+}
+
+@media (hover: hover) {
+    .future-step-number {
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .future-steps li:hover .future-step-number {
+        border-color: var(--color-accent);
+        box-shadow: 0 0 0 4px var(--color-border), 0 0 12px var(--color-border-strong);
+    }
 }
 
 .future-priorities-heading {
@@ -1173,15 +1204,14 @@ dialog button {
 
 .future-priority {
     padding: clamp(18px, 2.2vw, 30px);
-    border-color: #c99df64d;
-    border-left: 3px solid #a474d2;
-    background: radial-gradient(ellipse at top right, #7e49b835, transparent 70%), #281737;
-    box-shadow: 0 14px 26px -16px #10051bc9;
+    border-left: 3px solid var(--color-violet);
+    background: radial-gradient(ellipse at top right, var(--color-glow), transparent 70%), var(--color-surface);
+    box-shadow: 0 14px 26px -16px var(--color-shadow-deep);
 }
 
 .future-priority h4 {
     margin: 0;
-    color: #dbc0ff;
+    color: var(--color-accent);
     font-size: clamp(1.125rem, 1.8vw, 1.5rem);
     line-height: 1.2;
 }
@@ -1193,8 +1223,8 @@ dialog button {
 .future-closing {
     margin: 0;
     padding: 22px 12px;
-    border-top: 1px solid #d8b6ff38;
-    background: radial-gradient(ellipse at top, #a661ec26, transparent 68%);
+    border-top: 1px solid var(--color-border);
+    background: radial-gradient(ellipse at top, var(--color-glow), transparent 68%);
     font-size: clamp(1.35rem, 3.2vw, 2.35rem);
 }
 
@@ -1205,7 +1235,7 @@ dialog button {
     }
 
     .future-hero::before {
-        mask-image: radial-gradient(ellipse at 58% 78%, #000, transparent 57%);
+        mask-image: radial-gradient(ellipse at 58% 78%, black, transparent 57%);
     }
 
     .future-hero-art {
@@ -1228,7 +1258,7 @@ dialog button {
         inset: calc(var(--step-size) / 2) auto calc(var(--step-size) / 2) calc(var(--step-size) / 2 - 1px);
         width: 2px;
         height: auto;
-        background: linear-gradient(#9c6ede, #e7b6f9);
+        background: linear-gradient(var(--color-violet), var(--color-accent));
     }
 
     .future-steps li {
@@ -1257,8 +1287,8 @@ dialog button {
 
     .future-priority:hover {
         transform: translateY(-4px);
-        border-color: #c892ffb3;
-        box-shadow: 0 20px 34px -17px #14051ef2, inset 0 0 25px #b975ff12;
+        border-color: var(--color-border-strong);
+        box-shadow: 0 20px 34px -17px var(--color-shadow-deep), inset 0 0 25px var(--color-highlight);
     }
 }
 
