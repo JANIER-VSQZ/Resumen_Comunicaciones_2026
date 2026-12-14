@@ -9,6 +9,8 @@ const imgs = {
     ecogeneracion: 'ecogeneracion.jpeg',
     inclusion: 'accesibilidad.jpeg',
     migratoria: 'migratoria.jpeg',
+    alcanceDigital: 'alcance-digital.jpg',
+    audienciaHondurena: 'audiencia-hondurena.jpg',
     protocolo1: 'protocolo.jpeg',
     protocolo2: 'protocolo2.jpeg',
     plantillas1: 'plantillas1.jpeg',
@@ -42,7 +44,7 @@ const links = [
 
 const sections = [
     ['Qué comunicamos', 'Campañas y cobertura', imgs.guardian, imgs.mujer],
-    ['A quiénes llegamos', 'Resultados y audiencia', '699 mil', '+34%'],
+    ['A quiénes llegamos', 'Resultados y audiencia', imgs.alcanceDigital, imgs.audienciaHondurena],
     ['Nuestros avances', 'Fortalecimiento institucional', imgs.plantillas1, imgs.pagina2027],
     ['Lo que viene', 'Prioridades 2027', imgs.año1, imgs.año2]
 ];
