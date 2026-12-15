@@ -1310,7 +1310,6 @@ dialog button {
 }
 
 body:has(#detail:not([hidden]) .thank-you) {
-    /* Cambia none por url("assets/fondo-final.jpg") para usar una imagen. */
     --thank-you-image: none;
     --thank-you-accent: #f6c457;
     position: relative;

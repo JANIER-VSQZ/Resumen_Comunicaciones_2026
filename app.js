@@ -384,7 +384,7 @@ const pages = [
                 <div class="thank-you-year" role="img" aria-label="${year}">${digits}</div>
                 <div class="thank-you-copy">
                     <h2 id="thank-you-title">Un año termina. Una nueva historia comienza.</h2>
-                    <p class="thank-you-message">Brinda por lo vivido, aprende de lo pasado y confía en lo que viene.</p>
+                    <p class="thank-you-message">Un nuevo año para fortalecer nuestra comunicación y visibilizar el impacto de nuestras acciones.</p>
                     <p class="thank-you-note">¡Muchas gracias!</p>
                 </div>
             </section>
