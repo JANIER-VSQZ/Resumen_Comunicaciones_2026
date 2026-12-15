@@ -1379,14 +1379,14 @@ main:has(#detail:not([hidden]) .thank-you) {
 
 .thank-you-year {
     display: grid;
-    grid-template-columns: repeat(2, max-content);
-    justify-self: start;
+    grid-auto-flow: column;
+    justify-self: center;
     color: #ab77d3;
     font-family: 'Arial Black', Arial, sans-serif;
-    font-size: min(30.5vw, 56svh, 36rem);
+    font-size: min(16vw, 34svh, 15rem);
     font-weight: 900;
     line-height: .82;
-    letter-spacing: -.075em;
+    letter-spacing: -.045em;
     perspective: 5em;
 }
 
@@ -1448,8 +1448,7 @@ main:has(#detail:not([hidden]) .thank-you) {
     }
 
     .thank-you-year {
-        justify-self: center;
-        font-size: min(43vw, 28svh, 13rem);
+        font-size: min(31vw, 34svh, 12rem);
     }
 
     .thank-you-copy {

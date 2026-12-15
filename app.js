@@ -385,7 +385,7 @@ const pages = [
                 <div class="thank-you-copy">
                     <h2 id="thank-you-title">Un año termina. Una nueva historia comienza.</h2>
                     <p class="thank-you-message">Lo construido nos fortalece; lo que viene nos compromete.</p>
-                    <p class="thank-you-note">¡Muchas gracias!</p>
+                    <p class="thank-you-note">¡Muchas gracias ASONOG!</p>
                 </div>
             </section>
         `;
