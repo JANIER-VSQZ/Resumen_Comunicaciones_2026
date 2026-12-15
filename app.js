@@ -376,14 +376,17 @@ const pages = [
     () => {
         const year = '2027';
         const digits = Array.from(year, digit =>
-            `<span aria-hidden="true" data-digit="${digit}">${digit}</span>`
+            `<span aria-hidden="true">${digit}</span>`
         ).join('');
 
         return `
             <section class="thank-you" aria-labelledby="thank-you-title">
-                <h2 id="thank-you-title" aria-label="${year}">${digits}</h2>
-                <p class="thank-you-message">Brinda por lo vivido, aprende de lo pasado y confía en lo que viene.</p>
-                <p class="thank-you-note">ASONOG-Muchas gracias por su atención</p>
+                <div class="thank-you-year" role="img" aria-label="${year}">${digits}</div>
+                <div class="thank-you-copy">
+                    <h2 id="thank-you-title">Un año termina. Una nueva historia comienza.</h2>
+                    <p class="thank-you-message">Brinda por lo vivido, aprende de lo pasado y confía en lo que viene.</p>
+                    <p class="thank-you-note">¡Muchas gracias!</p>
+                </div>
             </section>
         `;
     }
