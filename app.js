@@ -370,8 +370,23 @@ const pages = [
             </section>
 
             <p class="motto future-closing" data-entrance="card">Comunicar también es <strong>transformar.</strong></p>
+            <button type="button" class="future-next" data-section="4">Ver cierre</button>
         </div>
-    `
+    `,
+    () => {
+        const year = '2027';
+        const digits = Array.from(year, digit =>
+            `<span aria-hidden="true" data-digit="${digit}">${digit}</span>`
+        ).join('');
+
+        return `
+            <section class="thank-you" aria-labelledby="thank-you-title">
+                <h2 id="thank-you-title" aria-label="${year}">${digits}</h2>
+                <p class="thank-you-message">Brinda por lo vivido, aprende de lo pasado y confía en lo que viene.</p>
+                <p class="thank-you-note">ASONOG-Muchas gracias por su atención</p>
+            </section>
+        `;
+    }
 ];
 
 const entranceObserver = typeof IntersectionObserver === 'function'
@@ -413,9 +428,9 @@ function home() {
     window.scrollTo(0, 0);
 }
 
-$('folders').addEventListener('click', e => {
-    const b = e.target.closest('[data-section]');
-    if (b) show(+b.dataset.section);
+document.querySelector('main').addEventListener('click', e => {
+    const button = e.target.closest('button[data-section]');
+    if (button) show(Number(button.dataset.section));
 });
 
 $('back').onclick = home;

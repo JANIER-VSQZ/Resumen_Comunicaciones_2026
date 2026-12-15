@@ -1228,6 +1228,10 @@ dialog button {
     font-size: clamp(1.35rem, 3.2vw, 2.35rem);
 }
 
+.future-next {
+    justify-self: center;
+}
+
 @media (max-width: 700px) {
     .future-hero {
         grid-template-columns: minmax(0, 1fr);
@@ -1302,5 +1306,162 @@ dialog button {
 @keyframes future-steps-entrance {
     from {
         transform: var(--step-line-start);
+    }
+}
+
+body:has(#detail:not([hidden]) .thank-you) {
+    /* Usa none para mostrar solo el degradado. */
+    --thank-you-image: url('assets/fondo-final.jpg');
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100dvh;
+    background: radial-gradient(ellipse at 50% 0, var(--color-violet-dark), transparent 70%),
+        linear-gradient(155deg, var(--color-surface-raised), var(--color-surface) 70%);
+}
+
+body:has(#detail:not([hidden]) .thank-you)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--thank-you-image) 64% center / cover no-repeat;
+    filter: brightness(.28);
+}
+
+body:has(#detail:not([hidden]) .thank-you) > header {
+    border-bottom: 0;
+}
+
+main:has(#detail:not([hidden]) .thank-you) {
+    display: grid;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+#detail:has(.thank-you) {
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+
+#detail:has(.thank-you) > nav {
+    margin: 0;
+    padding: 0 5vw;
+}
+
+#content:has(> .thank-you) {
+    display: grid;
+    animation: none !important;
+}
+
+.thank-you {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: clamp(20px, 4vh, 68px) 5vw;
+    text-align: center;
+}
+
+@media (min-height: 36rem) {
+    body:has(#detail:not([hidden]) .thank-you) > header,
+    #detail:has(.thank-you) > nav {
+        position: relative;
+        z-index: 1;
+    }
+
+    .thank-you {
+        position: absolute;
+        inset: 0;
+        align-content: safe center;
+    }
+}
+
+.thank-you h2 {
+    display: flex;
+    gap: .025em;
+    margin: 0;
+    color: var(--color-accent);
+    font-size: clamp(4.5rem, 18vw, 15rem);
+    line-height: .9;
+    letter-spacing: -.045em;
+    perspective: 5em;
+}
+
+.thank-you h2 > span {
+    position: relative;
+    transform-origin: center 80%;
+    text-shadow:
+        .005em .008em #a460d8,
+        .01em .017em #b86ff7,
+        .016em .026em #9d59d9,
+        .022em .036em #9255cf,
+        .027em .046em #894ebd,
+        .033em .057em #7a45ab,
+        .039em .068em #633390,
+        .045em .079em #532777,
+        .051em .09em var(--color-violet-dark),
+        .065em .115em .07em var(--color-shadow-deep);
+}
+
+@media (forced-colors: none) {
+    .thank-you h2 > span::after {
+        content: attr(data-digit);
+        position: absolute;
+        inset: 0;
+        color: transparent;
+        background: var(--color-violet);
+        background-clip: text;
+        text-shadow: none;
+    }
+}
+
+.thank-you .thank-you-message {
+    max-width: 30ch;
+    margin: clamp(16px, 3vw, 36px) 0 0;
+    color: var(--color-text);
+    font-size: clamp(1.125rem, 2.5vw, 2.125rem);
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+.thank-you .thank-you-note {
+    margin: clamp(22px, 4vw, 48px) 0 0;
+    color: var(--color-text-muted);
+    font-size: clamp(1.5rem, 2vw, 2.5rem);
+    text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .thank-you h2 > span {
+        animation: thank-you-digit-enter .34s cubic-bezier(.2, .75, .25, 1) both;
+    }
+
+    .thank-you h2 > span:nth-child(2) {
+        animation-delay: .34s;
+    }
+
+    .thank-you h2 > span:nth-child(3) {
+        animation-delay: .54s;
+    }
+
+    .thank-you h2 > span:nth-child(4) {
+        animation-delay: 0.74s;
+    }
+
+    .thank-you-message {
+        animation: appear .45s 1.04s ease both;
+    }
+
+    .thank-you-note {
+        animation: appear .45s 1.24s ease both;
+    }
+}
+
+@keyframes thank-you-digit-enter {
+    from {
+        opacity: 0;
+        transform: translateY(.18em) rotateX(-40deg) scale(.94);
     }
 }
