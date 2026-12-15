@@ -467,7 +467,7 @@ $('viewer').onclick = e => {
 
 document.addEventListener('keydown', e => {
     if ($('viewer').open || $('detail').hidden) return;
-    if (e.key === 'ArrowRight' && current < 3) show(current + 1);
+    if (e.key === 'ArrowRight' && current < pages.length - 1) show(current + 1);
     if (e.key === 'ArrowLeft' && current > 0) show(current - 1);
 });
 
