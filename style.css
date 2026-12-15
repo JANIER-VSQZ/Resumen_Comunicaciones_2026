@@ -1436,19 +1436,21 @@ main:has(#detail:not([hidden]) .thank-you) {
 
 @media (prefers-reduced-motion: no-preference) {
     .thank-you h2 > span {
-        animation: thank-you-digit-enter .34s cubic-bezier(.2, .75, .25, 1) both;
+        animation:
+            thank-you-digit-enter .34s cubic-bezier(.2, .75, .25, 1) both,
+            float 5.8s ease-in-out .34s infinite;
     }
 
     .thank-you h2 > span:nth-child(2) {
-        animation-delay: .34s;
+        animation-delay: .34s, 1.14s;
     }
 
     .thank-you h2 > span:nth-child(3) {
-        animation-delay: .54s;
+        animation-delay: .54s, 1.94s;
     }
 
     .thank-you h2 > span:nth-child(4) {
-        animation-delay: 0.74s;
+        animation-delay: .74s, 2.74s;
     }
 
     .thank-you-message {
