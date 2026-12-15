@@ -1311,7 +1311,7 @@ dialog button {
 
 body:has(#detail:not([hidden]) .thank-you) {
     /* Usa none para mostrar solo el degradado. */
-    --thank-you-image: url('assets/fondo-final.jpg');
+    --thank-you-image: none;
     position: relative;
     isolation: isolate;
     display: grid;
